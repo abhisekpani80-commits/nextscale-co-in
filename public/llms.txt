@@ -19,7 +19,12 @@
 - [Careers](https://nextscale.co.in/careers): Remote openings in Sales, Content Strategy, and Web Development.
 
 ## Free Tools (No Signup Required)
-- [Free Tools Hub](https://nextscale.co.in/free): Browser-based utilities for service businesses.
+- [Free Tools Hub](https://nextscale.co.in/free): Eight instant browser tools for service businesses.
+- [Website Grader](https://nextscale.co.in/free/website-grader): Live URL audit for mobile viewport, TTFB speed, SEO metadata, JSON-LD schema, and WhatsApp booking readiness.
+- [Website Cost Calculator](https://nextscale.co.in/free/website-cost-calculator): Interactive INR budget estimator based on pages, copywriting, WhatsApp booking automation, local SEO, and launch sprint speed.
+- [AI Automation Finder](https://nextscale.co.in/free/ai-automation-finder): Workflow diagnostic recommending WhatsApp & booking automations and recoverable weekly staff hours.
+- [Competitor Website Analyser](https://nextscale.co.in/free/competitor-analyser): Live side-by-side comparison of speed, SEO tags, schema markup, and booking CTAs against a competitor URL.
+- [Website Blueprint Generator](https://nextscale.co.in/free/website-blueprint-generator): Generates a tailored sitemap, hero headline, page structure, Schema.org list, and prefilled WhatsApp draft.
 - [WhatsApp Link Maker](https://nextscale.co.in/free/whatsapp-link): Generate prefilled click-to-chat WhatsApp links for websites and social bios.
 - [Mobile Booking Page Check](https://nextscale.co.in/free/booking-check): Six-point phone booking friction audit with practical fixes.
 - [Cost Per Booking Calculator](https://nextscale.co.in/free/enquiry-calculator): Calculate cost per enquiry, cost per confirmed booking, and booking rate in INR.
