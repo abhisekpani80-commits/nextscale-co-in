@@ -1,19 +1,25 @@
 import type { MetadataRoute } from "next";
-import { SITE } from "@/lib/site";
+import { SITE_IDENTITY } from "@/lib/routes";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: `${SITE.name} — AI Products & Digital Infrastructure`,
-    short_name: SITE.name,
-    description: SITE.description,
+    name: `${SITE_IDENTITY.legalName} — Client Acquisition Studio`,
+    short_name: SITE_IDENTITY.brand,
+    description:
+      "Websites, content and WhatsApp booking for service businesses.",
     start_url: "/",
     display: "standalone",
-    background_color: "#FFFFFF",
-    theme_color: "#2563EB",
+    background_color: "#f8f9fb",
+    theme_color: "#193dfa",
     lang: "en-IN",
-    categories: ["business", "productivity", "technology"],
+    categories: ["business", "marketing", "productivity"],
     icons: [
-      { src: "/nextscale-favicon.svg", sizes: "any", type: "image/svg+xml", purpose: "any" },
+      {
+        src: "/nextscale-favicon.svg",
+        sizes: "any",
+        type: "image/svg+xml",
+        purpose: "any",
+      },
       { src: "/favicon.ico", sizes: "48x48", type: "image/x-icon" },
     ],
   };

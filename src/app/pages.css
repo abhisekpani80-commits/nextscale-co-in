@@ -1,0 +1,121 @@
+.inner,.samples { min-height:72vh; padding-top:clamp(58px,6vw,110px) }
+.inner h1,.samples h1 { font-size:clamp(62px,7.5vw,128px) }
+.inner h1,.samples h1,.reading h2,.intake>div>h1 { overflow-wrap:anywhere }
+.sampleGrid { margin-top:65px; align-items:center }
+.sampleGrid>div:first-child { padding-right:15% }
+.sampleGrid p { margin-bottom:40px }
+.sampleGrid>div:first-child button { font-size:clamp(21px,2vw,38px); letter-spacing:-.045em; width:100%; padding:19px 0; border-top:1px solid var(--line) }
+.sampleGrid button[aria-pressed=true],.sampleGrid button:hover { color:var(--blue) }
+.demo { background:radial-gradient(ellipse at right bottom,#164cf3 0%,transparent 80%),var(--ink); border-radius:28px; display:grid; place-items:center; padding:48px 20px 25px; gap:18px; color:white }
+.d1 { background:radial-gradient(ellipse at top,#164cf3aa,transparent 80%),var(--ink) }
+.d2 { background:radial-gradient(ellipse at left,#164cf3,transparent 90%),var(--ink) }
+.phone { width:min(100%,332px); background:white; color:var(--ink); border-radius:25px; min-height:430px; box-shadow:0 28px 52px #0002; display:flex; flex-direction:column; gap:10px; padding:21px }
+.phone b { gap:10px; border-bottom:1px solid var(--line); padding-bottom:12px; margin-bottom:auto }
+.phone h3 { font-size:46px; margin:25px 0 auto }
+.bubble { background:#edf0f7; border-radius:14px 14px 14px 0; padding:10px 14px; font-size:14px; line-height:1.38; max-width:90%; animation:arrive .35s both }
+.bubble:nth-of-type(odd) { background:#dfe8ff; align-self:flex-end; border-radius:14px 14px 0 14px }
+.bubble svg { display:inline; color:var(--blue); margin-left:4px }
+.demo button { background:var(--ink); color:white!important; font-size:14px; border-radius:30px; padding:13px 16px; margin-top:auto }
+.demo button:hover { background:var(--blue) }
+.list { margin:60px 0 }
+.list details { border-top:1px solid var(--line); padding:28px 0 }
+.list details:last-child { border-bottom:1px solid var(--line) }
+summary { font-size:clamp(23px,2.9vw,48px); letter-spacing:-.05em; gap:16px; line-height:1.1 }
+summary span { margin-left:auto; font-size:16px; letter-spacing:-.02em; color:var(--blue) }
+summary::-webkit-details-marker { display:none }
+summary svg { transition:transform .3s; flex-shrink:0 }
+details[open] summary svg { transform:rotate(45deg) }
+.list p,.list h3 { margin:24px 0; max-width:67ch }
+.list h3 { font-size:26px }
+.serviceList { margin:72px 0 40px }
+.serviceList article { border-top:1px solid var(--line); display:grid; grid-template-columns:35% 1fr; align-items:start; padding:5vw 0; scroll-margin-top:16px }
+.serviceList .label { padding-top:10px }
+.serviceList .label svg,.resourceGrid svg,.rateGrid li svg { color:var(--blue) }
+.serviceList p { margin:24px 0 35px; max-width:62ch }
+.lineLink { width:100%; gap:12px; padding:18px 0; border-top:1px solid var(--line); font-weight:530; justify-content:space-between; line-height:1.4 }
+.lineLink small { margin-left:auto; font-size:14px; color:var(--muted-text) }
+.lineLink svg { flex-shrink:0 }
+.rates { margin:76px 0 38px }
+.rates h2 { font-size:clamp(30px,3vw,52px); letter-spacing:-.05em; margin:0 0 28px }
+.rateGrid,.resourceGrid { display:grid; gap:20px; grid-template-columns:repeat(3,minmax(0,1fr)) }
+.rateGrid article,.resourceGrid>a,.brief { background:#fff; border:1px solid #e3e7ef; border-radius:26px; padding:clamp(26px,2.45vw,48px) }
+.rateGrid article,.resourceGrid>a { display:flex; flex-direction:column; align-items:start; transition:transform .3s,box-shadow .3s; scroll-margin-top:30px }
+.resourceGrid>a:hover { transform:translateY(-6px); box-shadow:0 16px 38px #20314c0b }
+.rateGrid article:target { border-color:var(--blue); box-shadow:0 0 0 3px #164cf316 }
+.rateGrid h3,.resourceGrid h3 { font-size:clamp(25px,2.1vw,37px); letter-spacing:-.046em }
+.rateGrid p,.resourceGrid p,.brief p { font-size:16px; line-height:1.55; margin:14px 0 22px; max-width:unset }
+.rateGrid p:last-of-type { font-size:14px }
+.rateGrid ul { display:grid; gap:14px; margin:10px 0 15px }
+.rateGrid li { display:flex; align-items:flex-start; gap:9px; line-height:1.4; font-size:15px }
+.rateGrid li svg { flex:none; margin-top:2px }
+.rateGrid .under,.resourceGrid .under { margin-top:auto }
+@supports (grid-template-rows:subgrid) {
+  .rateGrid article { display:grid; grid-row:span 6; grid-template-rows:subgrid; row-gap:0; grid-template-columns:minmax(0,1fr) }
+}
+.price { border-top:1px solid var(--line); width:100%; font-weight:560; letter-spacing:-.035em; font-size:clamp(21px,1.65vw,28px); padding:20px 0 12px }
+.price small { font-weight:430; font-size:14px; color:var(--muted-text) }
+.resourceGrid { margin-top:64px }
+.resourceGrid h3 { margin-top:56px }
+.resourceGrid p { margin-bottom:42px }
+.resourceGrid .label { color:var(--blue) }
+.reading { max-width:780px }
+.reading .label { margin-top:70px }
+.reading h1,.intake>div>h1 { font-size:clamp(52px,5.65vw,94px); line-height:1.045; letter-spacing:-.066em }
+.reading h1 { font-size:clamp(43px,4.8vw,78px) }
+.reading p { max-width:unset; font-size:19px; line-height:1.72; letter-spacing:-.012em; margin:20px 0 }
+.reading>p { font-size:clamp(21px,2vw,27px); line-height:1.5 }
+.reading h2,.brief h2 { font-size:clamp(26px,2.4vw,38px); line-height:1.15; margin:48px 0 16px; letter-spacing:-.044em }
+.reading .pill { margin-top:48px }
+.intake { display:grid; grid-template-columns:42% minmax(0,52%); justify-content:space-between; align-items:start }
+.intake>div>p { max-width:38ch }
+.intake>div>.lineLink { margin-top:30px }
+.brief { padding:clamp(26px,3.45vw,60px); min-width:0 }
+.brief .progress { margin-top:14px }
+.brief h2 { margin:24px 0; outline:none }
+.brief label { display:block; font-size:16px; font-weight:520; margin:22px 0; line-height:1.43 }
+.brief input:not([type="radio"],[type="checkbox"]),.brief textarea,.brief select { display:block; background:var(--paper); padding:14px; border-radius:12px; border:1px solid var(--line); width:100%; font-size:16px; font-weight:430; margin-top:9px; color:var(--ink) }
+.brief .choice { display:flex; align-items:center; gap:13px; border:1px solid var(--line); border-radius:15px; padding:15px; margin:11px 0; cursor:pointer; letter-spacing:-.02em }
+.choice small { margin-left:auto; color:var(--muted-text); text-align:right }
+.choice input { width:18px; height:18px; flex:none; accent-color:var(--blue) }
+.choice:has(:checked) { border-color:var(--blue); background:#f4f7ff }
+.brief .row,.brief>.pill { margin-top:28px }
+.brief .row .pill { margin-left:auto }
+.brief .draft { white-space:pre-wrap; overflow-wrap:anywhere; font-size:17px; color:var(--ink); line-height:1.7 }
+.brief ol { list-style:decimal; padding-left:20px; margin:28px 0 }
+.brief li { margin:12px 0 }
+.results>div { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; padding:12px 0; border-bottom:1px solid var(--line) }
+.results b { color:var(--blue); overflow-wrap:anywhere }
+@media(max-width:1050px){
+  .rateGrid,.resourceGrid { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .brief .choice { font-size:15px; gap:10px }
+}
+@media(max-width:800px){
+  .inner,.samples { padding-top:47px }
+  .inner h1,.samples h1 { font-size:min(13vw,78px) }
+  .sampleGrid>div:first-child { padding:0 }
+  .sampleGrid { margin-top:42px }
+  .intake,.serviceList article { grid-template-columns:100%; gap:28px }
+  .serviceList article { padding:36px 0 }
+  .intake>div>h1 { font-size:clamp(43px,10vw,60px) }
+  .intake>div>h1 br { display:none }
+  .reading h1 { font-size:clamp(38px,9vw,58px) }
+  .reading p { font-size:17px }
+  .brief { padding:24px 18px }
+  .brief .choice small { max-width:36%; font-size:12px }
+  .lineLink small { font-size:13px }
+  .list { margin:40px 0 }
+  summary { flex-wrap:wrap; gap:8px }
+  summary span { order:3; width:100%; font-size:14px }
+}
+@media(max-width:670px){
+  .resourceGrid,.rateGrid { grid-template-columns:100% }
+  .resourceGrid,.rates,.serviceList { margin-top:42px }
+  .resourceGrid h3 { margin-top:35px }
+  .resourceGrid p { margin-bottom:26px }
+  .demo { padding:32px 12px 22px }
+  .phone h3 { font-size:38px }
+  .brief .pill,.brief .under { font-size:14px; gap:8px }
+  .brief .pill { padding:14px 18px }
+  .brief .choice { padding:13px 10px }
+}
+

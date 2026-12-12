@@ -1,106 +1,40 @@
-import type { Metadata, Viewport } from "next";
-import { Plus_Jakarta_Sans, Inter } from "next/font/google";
+import type { Metadata } from "next";
+import Link from "next/link";
+import localFont from "next/font/local";
+import { ArrowUpRight } from "lucide-react";
+import { CurrencyProvider } from "@/context/currency";
+import { SITE_IDENTITY as studio } from "@/lib/routes";
+import { Nav } from "./studio";
 import "./globals.css";
-import { Navbar } from "@/components/layout/navbar";
-import { ResponsiveFooter } from "@/components/landing/responsive-footer";
+import "./studio.css";
+import "./pages.css";
 
-const plusJakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  variable: "--font-heading",
-  weight: ["500", "600", "700", "800"],
-  display: "swap",
-});
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-body",
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
+const geist = localFont({
+  src: "../../node_modules/next/dist/next-devtools/server/font/geist-latin.woff2",
+  variable: "--geist", weight: "100 900", display: "swap"
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://nextscale.co.in"),
-  title: {
-    default: "NextScale — Revenue Architecture & Operational Growth Clinic",
-    template: "%s | NextScale",
-  },
-  description:
-    "NextScale engineers high-converting Digital Front Doors and autonomous Back Office AI systems for growing B2B businesses. Zero leaks. Shipped in 7 days.",
-  keywords: [
-    "Revenue Architecture",
-    "Operational Growth Clinic",
-    "Digital Front Door",
-    "Automated Back Office",
-    "custom website development",
-    "WhatsApp AI agent for business",
-    "high-performance websites",
-    "Abhisek Pani",
-    "NextScale",
-  ],
-  authors: [{ name: "NextScale Studio" }],
-  creator: "NextScale Studio",
-  publisher: "NextScale Technologies",
-  alternates: { canonical: "/" },
-  openGraph: {
-    type: "website",
-    url: "https://nextscale.co.in",
-    title: "NextScale — Revenue Architecture & Operational Growth Clinic",
-    description:
-      "NextScale engineers high-converting Digital Front Doors and autonomous Back Office AI systems for growing B2B businesses. Zero leaks. Shipped in 7 days.",
-    siteName: "NextScale",
-    locale: "en_IN",
-    images: [
-      {
-        url: "/opengraph-image",
-        width: 1200,
-        height: 630,
-        alt: "NextScale — Revenue Architecture & Operational Growth Clinic",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "NextScale — Revenue Architecture & Operational Growth Clinic",
-    description:
-      "NextScale engineers high-converting Digital Front Doors and autonomous Back Office AI systems for growing B2B businesses. Zero leaks. Shipped in 7 days.",
-    images: ["/opengraph-image"],
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
-  },
+  metadataBase: new URL(studio.domain),
+  title: { default: "NextScale | Web design and WhatsApp booking in India", template: "%s | NextScale" },
+  description: "Websites, content and WhatsApp booking for service businesses. Work with Abhisek Pani and NextScale in Odisha, India.",
+  authors: [{ name: studio.founder }],
 };
 
-export const viewport: Viewport = {
-  themeColor: "#ffffff",
-  colorScheme: "light",
-  width: "device-width",
-  initialScale: 1,
-  maximumScale: 5,
-};
+function Brand() {
+  return <Link className="brand" href="/" aria-label="NextScale home">
+    <svg width="35" height="33" viewBox="0 0 40 34" fill="currentColor" aria-hidden><path d="M0 31 10 7h8L8 31zm11 0L23 3h8L19 31zm11 0L34 3h6L30 31z"/></svg>NextScale
+  </Link>
+}
 
-export default function RootLayout({
-  children,
-}: Readonly<{ children: React.ReactNode }>) {
-  return (
-    <html lang="en" className={`${plusJakarta.variable} ${inter.variable}`}>
-      <head>
-        <meta name="geo.region" content="IN-OR" />
-        <meta name="geo.placename" content="Bhubaneswar" />
-      </head>
-      <body className="bg-white text-slate-900 antialiased selection:bg-blue-600 selection:text-white min-h-screen flex flex-col justify-between">
-        <Navbar />
-        <main className="flex-1 w-full">
-          {children}
-        </main>
-        <ResponsiveFooter />
-      </body>
-    </html>
-  );
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return <html lang="en" className={geist.variable}><body><CurrencyProvider>
+    <header className="bar wrap"><Brand/><Nav/><Link className="pill ink" href="/start">Let’s talk <ArrowUpRight size={18}/></Link></header>
+    <main>{children}</main>
+    <footer className="foot"><div className="wrap">
+      <div className="row"><Brand/><Link className="under" href="/start">Start a project <ArrowUpRight/></Link></div>
+      <div className="row"><span>© {new Date().getFullYear()} NextScale Studio · Odisha, India</span>
+      <nav aria-label="Footer"><Link href="/careers">Careers</Link><Link href="/free">Free tools</Link><Link href="/insights">Articles</Link><a href={studio.socials.linkedin}>LinkedIn</a><Link href="/legal/privacy">Privacy</Link><Link href="/legal/terms">Terms</Link></nav></div>
+    </div></footer>
+  </CurrencyProvider></body></html>
 }

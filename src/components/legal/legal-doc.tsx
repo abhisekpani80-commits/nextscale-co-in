@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Fragment } from "react";
 import { FileText } from "lucide-react";
-import { PageHero } from "@/components/ui/page-hero";
+
 import { Reveal } from "@/components/ui/reveal";
 import { JsonLd } from "@/components/seo/json-ld";
 import { breadcrumbSchema } from "@/lib/seo";
@@ -57,15 +57,11 @@ export function LegalDocView({ doc }: { doc: LegalDoc }) {
         ])}
       />
 
-      <PageHero
-        kicker="Legal"
-        title={doc.title}
-        description={doc.summary}
-      >
-        <p className="font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground">
-          Last updated · {formatDate(SITE.legalUpdated)}
-        </p>
-      </PageHero>
+      <header className="wrap inner" style={{minHeight:0,paddingBottom:0}}>
+        <div className="label"><i/> Last updated {formatDate(SITE.legalUpdated)}</div>
+        <h1>{doc.title}</h1>
+        <p>{doc.summary}</p>
+      </header>
 
       <section className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
         <div className="grid gap-12 lg:grid-cols-[220px_1fr]">

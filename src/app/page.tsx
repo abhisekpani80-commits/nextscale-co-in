@@ -1,47 +1,34 @@
-import { LayeredHero } from "@/components/landing/layered-hero";
-import { MetricTape } from "@/components/landing/metric-tape";
-import { SystemsArchitecture } from "@/components/landing/systems-architecture";
-import { LeakDiagnostic } from "@/components/landing/leak-diagnostic";
-import { ProofBento } from "@/components/landing/proof-bento";
-import { SprintTimeline } from "@/components/landing/sprint-timeline";
-import { TestimonialShowcase } from "@/components/landing/testimonial-showcase";
-import { ConversionTerminal } from "@/components/landing/conversion-terminal";
-import { MobileQuickBar } from "@/components/landing/mobile-quick-bar";
-import { ClickSpark } from "@/components/ui/click-spark";
+import Link from "next/link";
+import { ArrowDown, ArrowUpRight, ArrowRight } from "lucide-react";
+import { Sculpture } from "./sculpture";
+import { Journey } from "./journey";
+import { SITE_IDENTITY as site } from "@/lib/routes";
+
+export const metadata = { alternates: { canonical: "/" } };
 
 export default function Home() {
-  return (
-    <ClickSpark sparkColor="#2563EB" sparkCount={12} sparkRadius={24} buttonsOnly>
-      <div className="relative min-h-screen bg-white text-slate-900 selection:bg-blue-600 selection:text-white overflow-x-hidden font-sans antialiased">
-        <div>
-          {/* 1. Scrollcraft Layered Hero with Side Navigation and Dynamic Value Proposition */}
-          <LayeredHero />
-
-          {/* 2. Infinite Metric Running Tape */}
-          <MetricTape />
-
-          {/* 3. Dual-Engine Architecture (Modern Website + 24/7 WhatsApp AI Bot) */}
-          <SystemsArchitecture />
-
-          {/* 4. Bespoke Signature Move: Interactive Revenue Leak Simulator */}
-          <LeakDiagnostic />
-
-          {/* 5. Proof Bento & Flagship Case Story */}
-          <ProofBento />
-
-          {/* 6. React Bits AccordionGallery: 6 Verified Operator Reviews */}
-          <TestimonialShowcase />
-
-          {/* 7. The 7-Day Sprint Roadmap & Delivery Guarantee */}
-          <SprintTimeline />
-
-          {/* 8. Final High-Ticket Conversion Terminal */}
-          <ConversionTerminal />
+  return <>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({"@context":"https://schema.org","@type":"Organization",name:"NextScale",url:site.domain,email:site.email,founder:{"@type":"Person",name:site.founder,url:site.domain+"/about"}})}}/>
+    <section className="hero wrap">
+      <div className="intro">
+        <div className="label"><i/> Web design & growth studio</div>
+        <h1>Turn clicks<br/>into clients<em>.</em></h1>
+        <p>We design websites, write content and build WhatsApp booking flows for service businesses across India.</p>
+        <div className="actions">
+          <Link className="pill" href="/start">Start a project <ArrowUpRight/></Link>
+          <Link className="under" href="/work">See our work <ArrowRight/></Link>
         </div>
-
-        {/* 9. Mobile Quick-Action Consultation Bar (< 768px) */}
-        <MobileQuickBar />
       </div>
-    </ClickSpark>
-  );
+      <Sculpture/>
+      <a className="scroll label" href="#services"><ArrowDown size={16}/> Scroll to explore</a>
+    </section>
+    <Journey/>
+    <section className="wrap invitation" id="work">
+      <div className="label"><i/> Free website check</div>
+      <h2>How easy is it<br/>to book <em>with you?</em></h2>
+      <p>Try six checks on your phone. Get a list of fixes you can make today.</p>
+      <div className="actions"><Link className="pill" href="/free/booking-check">Check my site <ArrowUpRight/></Link>
+      <Link className="under" href="/pricing">See pricing <ArrowRight/></Link></div>
+    </section>
+  </>
 }

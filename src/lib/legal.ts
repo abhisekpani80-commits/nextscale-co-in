@@ -5,7 +5,7 @@ import { SITE } from "@/lib/site";
  * and shares the same styling, table of contents, and "last updated" stamp.
  *
  * NOTE: These are good-faith, India-oriented templates (DPDP Act 2023, Indian
- * consumer/IT rules). They are NOT a substitute for legal advice — have a
+ * consumer/IT rules). They are NOT a substitute for legal advice - have a
  * lawyer review before relying on them commercially.
  *
  * A paragraph that begins with "- " is rendered as a bullet; consecutive
@@ -40,10 +40,10 @@ export const PRIVACY: LegalDoc = {
       heading: "Information we collect",
       body: [
         "We only collect what we need to serve you:",
-        "- Contact details you provide — name, email, phone/WhatsApp number, and business details — when you fill a form, message us, or sign up.",
-        "- Service data — information you share so we can build or run your website, AI agent, or growth campaign.",
-        "- Usage data — pages visited, device and browser type, and approximate location, collected via cookies and analytics.",
-        "- Communications — the content of messages you send us on WhatsApp, email, or our forms.",
+        "- Contact details you provide - name, email, phone/WhatsApp number, and business details - when you fill a form, message us, or sign up.",
+        "- Service data - information you share so we can build or run your website, AI agent, or growth campaign.",
+        "- Usage data - pages visited, device and browser type, and approximate location, collected via cookies and analytics.",
+        "- Communications - the content of messages you send us on WhatsApp, email, or our forms.",
       ],
     },
     {
@@ -82,7 +82,7 @@ export const PRIVACY: LegalDoc = {
     {
       heading: "Data security",
       body: [
-        "We use reasonable technical and organisational measures — encryption in transit, access controls, and trusted infrastructure — to protect your data. No method of transmission over the internet is 100% secure, but we work to safeguard it.",
+        "We use reasonable technical and organisational measures - encryption in transit, access controls, and trusted infrastructure - to protect your data. No method of transmission over the internet is 100% secure, but we work to safeguard it.",
       ],
     },
     {
@@ -213,7 +213,7 @@ export const REFUND: LegalDoc = {
     {
       heading: "Subscription cancellation",
       body: [
-        "- You can cancel any monthly subscription at any time — no lock-in and no cancellation fee.",
+        "- You can cancel any monthly subscription at any time - no lock-in and no cancellation fee.",
         "- Cancellation stops the next billing cycle; the service stays active until the end of the current paid period.",
         "- We do not provide pro-rated refunds for the unused part of a billing cycle already started, unless required by law.",
         "- On cancellation we export your data and hand it over cleanly.",
@@ -271,9 +271,9 @@ export const COOKIES: LegalDoc = {
     {
       heading: "How we use cookies",
       body: [
-        "- Essential — required for the site to function (e.g. remembering your cookie choice). These cannot be switched off.",
-        "- Preferences — remember choices such as theme so your experience is consistent.",
-        "- Analytics — help us understand traffic and improve the site, in aggregate and anonymised form.",
+        "- Essential - required for the site to function (e.g. remembering your cookie choice). These cannot be switched off.",
+        "- Preferences - remember choices such as theme so your experience is consistent.",
+        "- Analytics - help us understand traffic and improve the site, in aggregate and anonymised form.",
         "- We do not use cookies to sell your data or for cross-site advertising.",
       ],
     },
@@ -317,7 +317,7 @@ export const DISCLAIMER: LegalDoc = {
     {
       heading: "AI-generated output",
       body: [
-        "Our products and AI agents generate content automatically. AI output can be inaccurate, incomplete, or out of date, and should be reviewed by a human before being relied upon — especially for medical, legal, financial, or other professional decisions. AI agents are tools to assist your business, not licensed professionals.",
+        "Our products and AI agents generate content automatically. AI output can be inaccurate, incomplete, or out of date, and should be reviewed by a human before being relied upon - especially for medical, legal, financial, or other professional decisions. AI agents are tools to assist your business, not licensed professionals.",
       ],
     },
     {
