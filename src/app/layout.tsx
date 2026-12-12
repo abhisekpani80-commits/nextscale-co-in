@@ -16,9 +16,42 @@ const geist = localFont({
 
 export const metadata: Metadata = {
   metadataBase: new URL(studio.domain),
-  title: { default: "NextScale | Web design and WhatsApp booking in India", template: "%s | NextScale" },
-  description: "Websites, content and WhatsApp booking for service businesses. Work with Abhisek Pani and NextScale in Odisha, India.",
-  authors: [{ name: studio.founder }],
+  title: { default: "NextScale | Web Design & WhatsApp Booking in India", template: "%s | NextScale" },
+  description:
+    "Mobile-first websites, WhatsApp appointment booking, founder content and Google Ads for service businesses in India. Transparent INR pricing from ₹7,500.",
+  authors: [{ name: studio.founder, url: `${studio.domain}/about` }],
+  creator: studio.legalName,
+  publisher: studio.legalName,
+  keywords: [
+    "web design India",
+    "WhatsApp booking automation",
+    "service business website India",
+    "clinic website design",
+    "landing page design India",
+    "Google Ads for service businesses",
+    "Abhisek Pani",
+    "NextScale",
+  ],
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    url: studio.domain,
+    siteName: "NextScale",
+    title: "NextScale | Web Design & WhatsApp Booking in India",
+    description:
+      "Mobile-first websites, WhatsApp appointment booking, founder content and Google Ads for service businesses in India.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "NextScale | Web Design & WhatsApp Booking in India",
+    description:
+      "Mobile-first websites, WhatsApp appointment booking, founder content and Google Ads for service businesses in India.",
+  },
 };
 
 function Brand() {

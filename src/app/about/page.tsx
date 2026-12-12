@@ -2,11 +2,30 @@ import Link from "next/link";
 import {ArrowUpRight} from "lucide-react";
 import {Sculpture} from "../sculpture";
 import {SITE_IDENTITY as site} from "@/lib/routes";
+import {breadcrumbJsonLd} from "@/lib/seo";
 
-export const metadata={title:"Abhisek Pani, founder of NextScale",description:"Meet the product developer and author behind NextScale in Odisha, India.",alternates:{canonical:"/about"}};
+export const metadata={
+  title:"Abhisek Pani, Founder of NextScale",
+  description:"Meet Abhisek Pani — product developer, author of Build Solo, creator of ExamOS, and founder of NextScale Studio in Bhubaneswar, Odisha, India.",
+  alternates:{canonical:"/about"},
+};
+
 export default function About(){
+ const personSchema = {
+  "@context":"https://schema.org",
+  "@type":"Person",
+  name:site.founder,
+  jobTitle:"Founder & Product Developer",
+  description:"Product developer, author of Build Solo, and founder of NextScale Studio in Bhubaneswar, Odisha, India.",
+  url:`${site.domain}/about`,
+  homeLocation:{"@type":"Place",name:"Bhubaneswar, Odisha, India"},
+  knowsAbout:["Web Design","WhatsApp Business Automation","Next.js","Service Business Conversion","Google Ads"],
+  worksFor:{"@type":"Organization",name:"NextScale",url:site.domain},
+  sameAs:[site.socials.linkedin,site.socials.github,site.socials.x],
+ };
  return <>
-  <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({"@context":"https://schema.org","@type":"Person",name:site.founder,jobTitle:"Founder",worksFor:{"@type":"Organization",name:"NextScale"},sameAs:[site.socials.linkedin,site.socials.github]})}}/>
+  <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(personSchema)}}/>
+  <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(breadcrumbJsonLd([{name:"Home",path:"/"},{name:"About",path:"/about"}]))}}/>
   <section className="hero wrap"><div className="intro">
    <div className="label"><i/> Founder · Odisha, India</div>
    <h1>Abhisek<br/><em>Pani.</em></h1>

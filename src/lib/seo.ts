@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { SITE, SAME_AS, PRODUCTS, SERVICES, PRICING_FAQ, TESTIMONIALS } from "@/lib/site";
+import { SITE_IDENTITY } from "@/lib/routes";
+import { offers } from "@/app/offers";
 
 /**
  * Build a per-page Metadata object with sane SEO defaults: an absolute canonical URL,
@@ -592,5 +594,125 @@ export function aggregateRatingSchema() {
       bestRating: "5",
       worstRating: "1",
     },
+  };
+}
+
+export function breadcrumbJsonLd(items: { name: string; path: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, idx) => ({
+      "@type": "ListItem",
+      position: idx + 1,
+      name: item.name,
+      item: item.path.startsWith("http") ? item.path : `${SITE_IDENTITY.domain}${item.path}`,
+    })),
+  };
+}
+
+export function organizationGraphJsonLd() {
+  const orgId = `${SITE_IDENTITY.domain}/#organization`;
+  const websiteId = `${SITE_IDENTITY.domain}/#website`;
+  const founderId = `${SITE_IDENTITY.domain}/#founder`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": orgId,
+        name: "NextScale",
+        legalName: SITE_IDENTITY.legalName,
+        url: SITE_IDENTITY.domain,
+        logo: { "@type": "ImageObject", url: `${SITE_IDENTITY.domain}/icon.png` },
+        email: SITE_IDENTITY.email,
+        description:
+          "Web design, founder content, Google Ads and WhatsApp appointment booking studio for service businesses in India.",
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: "Bhubaneswar",
+          addressRegion: "Odisha",
+          addressCountry: "IN",
+        },
+        areaServed: { "@type": "Country", name: "India" },
+        founder: { "@id": founderId },
+        contactPoint: {
+          "@type": "ContactPoint",
+          contactType: "sales",
+          email: SITE_IDENTITY.email,
+          telephone: `+${SITE_IDENTITY.whatsappNumber}`,
+          availableLanguage: ["English", "Hindi"],
+        },
+        sameAs: [SITE_IDENTITY.socials.linkedin, SITE_IDENTITY.socials.github, SITE_IDENTITY.socials.x],
+      },
+      {
+        "@type": "Person",
+        "@id": founderId,
+        name: SITE_IDENTITY.founder,
+        jobTitle: "Founder & Product Developer",
+        url: `${SITE_IDENTITY.domain}/about`,
+        worksFor: { "@id": orgId },
+        sameAs: [SITE_IDENTITY.socials.linkedin, SITE_IDENTITY.socials.github, SITE_IDENTITY.socials.x],
+      },
+      {
+        "@type": "WebSite",
+        "@id": websiteId,
+        name: "NextScale",
+        url: SITE_IDENTITY.domain,
+        publisher: { "@id": orgId },
+        inLanguage: "en-IN",
+      },
+    ],
+  };
+}
+
+export function serviceCatalogJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    name: "NextScale",
+    url: `${SITE_IDENTITY.domain}/services`,
+    provider: { "@id": `${SITE_IDENTITY.domain}/#organization` },
+    areaServed: { "@type": "Country", name: "India" },
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "NextScale Web Design & Growth Services",
+      itemListElement: offers.map((o) => ({
+        "@type": "Offer",
+        name: o.name,
+        description: o.pitch,
+        url: `${SITE_IDENTITY.domain}/pricing#${o.id}`,
+        price: String(o.amount),
+        priceCurrency: "INR",
+        availability: "https://schema.org/InStock",
+        itemOffered: { "@type": "Service", name: o.name, description: o.pitch },
+      })),
+    },
+  };
+}
+
+export function webAppJsonLd(name: string, description: string, path: string) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name,
+    description,
+    url: `${SITE_IDENTITY.domain}${path}`,
+    applicationCategory: "BusinessApplication",
+    operatingSystem: "Web",
+    isAccessibleForFree: true,
+    offers: { "@type": "Offer", price: "0", priceCurrency: "INR" },
+    provider: { "@id": `${SITE_IDENTITY.domain}/#organization` },
+  };
+}
+
+export function faqJsonLd(items: readonly { q: string; a: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map(({ q, a }) => ({
+      "@type": "Question",
+      name: q,
+      acceptedAnswer: { "@type": "Answer", text: a },
+    })),
   };
 }

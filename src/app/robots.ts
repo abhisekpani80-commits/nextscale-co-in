@@ -26,7 +26,7 @@ export default function robots(): MetadataRoute.Robots {
 
   return {
     rules: [
-      { userAgent: "*", allow: "/", disallow: ["/api/", "/_next/"] },
+      { userAgent: "*", allow: "/", disallow: ["/api/"] },
       // Grant the AI crawlers full read access to the public site.
       { userAgent: aiBots, allow: "/", disallow: ["/api/"] },
     ],

@@ -1,10 +1,46 @@
 import type { MetadataRoute } from "next";
 import { SITE_IDENTITY as site } from "@/lib/routes";
 import { articles } from "./insights/articles";
-export default function sitemap():MetadataRoute.Sitemap{
-  const paths = ["/","/services","/work","/about","/pricing","/start","/careers",
-    "/insights",...articles.map(a=>"/insights/"+a.slug),"/free","/free/booking-check",
-    "/free/whatsapp-link","/free/enquiry-calculator","/legal/privacy","/legal/terms",
-    "/legal/refund","/legal/cookies","/legal/disclaimer"];
-  return paths.map(path=>({url:site.domain+path}));
+
+const LAST_UPDATED = new Date("2026-12-12");
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  const highPriority = ["/", "/services", "/pricing", "/work", "/free", "/start"];
+  const standard = [
+    "/about",
+    "/insights",
+    "/careers",
+    ...articles.map((a) => "/insights/" + a.slug),
+    "/free/booking-check",
+    "/free/whatsapp-link",
+    "/free/enquiry-calculator",
+  ];
+  const legal = [
+    "/legal/privacy",
+    "/legal/terms",
+    "/legal/refund",
+    "/legal/cookies",
+    "/legal/disclaimer",
+  ];
+
+  return [
+    ...highPriority.map((path) => ({
+      url: site.domain + path,
+      lastModified: LAST_UPDATED,
+      changeFrequency: "weekly" as const,
+      priority: path === "/" ? 1 : 0.9,
+    })),
+    ...standard.map((path) => ({
+      url: site.domain + path,
+      lastModified: LAST_UPDATED,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
+    ...legal.map((path) => ({
+      url: site.domain + path,
+      lastModified: LAST_UPDATED,
+      changeFrequency: "yearly" as const,
+      priority: 0.3,
+    })),
+  ];
 }
