@@ -65,6 +65,16 @@ details[open] summary svg { transform:rotate(45deg) }
 .reading p { max-width:unset; font-size:19px; line-height:1.72; letter-spacing:-.012em; margin:20px 0 }
 .reading>p { font-size:clamp(21px,2vw,27px); line-height:1.5 }
 .reading h2,.brief h2 { font-size:clamp(26px,2.4vw,38px); line-height:1.15; margin:48px 0 16px; letter-spacing:-.044em }
+.reading .takeaway { background:#fff; border:1px solid var(--line); border-left:3px solid var(--blue); border-radius:16px; padding:22px 26px; margin:32px 0 }
+.reading .takeaway h2 { margin-top:0; font-size:20px; letter-spacing:-.02em }
+.reading .takeaway p { margin-bottom:0; font-size:17px }
+.reading ul { list-style:disc; padding-left:22px; margin:20px 0 }
+.reading li { font-size:18px; line-height:1.65; margin:10px 0 }
+.reading .tableWrap { overflow-x:auto; margin:28px 0; border:1px solid var(--line); border-radius:16px; background:#fff }
+.reading table { width:100%; border-collapse:collapse; font-size:16px; text-align:left }
+.reading th,.reading td { padding:14px 18px; border-bottom:1px solid var(--line); vertical-align:top }
+.reading tr:last-child td { border-bottom:none }
+.reading th { font-weight:600; color:var(--ink); background:var(--paper) }
 .reading .pill { margin-top:48px }
 .intake { display:grid; grid-template-columns:42% minmax(0,52%); justify-content:space-between; align-items:start }
 .intake>div>p { max-width:38ch }

@@ -33,6 +33,11 @@
 - [What to say when a booking request arrives after hours](https://nextscale.co.in/insights/whatsapp-booking)
 - [Can a stranger book your service from a phone?](https://nextscale.co.in/insights/mobile-booking)
 - [What did that new booking actually cost?](https://nextscale.co.in/insights/count-bookings)
+- [How much does a service business website cost in India?](https://nextscale.co.in/insights/website-cost-india)
+- [WhatsApp booking vs contact forms: which converts better in India?](https://nextscale.co.in/insights/whatsapp-vs-contact-forms)
+- [What every clinic and dental website in India needs on mobile](https://nextscale.co.in/insights/clinic-website-checklist)
+- [How to get your service business recommended by ChatGPT and Google AI Overviews](https://nextscale.co.in/insights/website-ai-search-geo)
+- [How to audit a competitor website before redesigning yours](https://nextscale.co.in/insights/audit-competitor-website)
 
 ## Contact
 - Email: hello@nextscale.co.in

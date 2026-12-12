@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { SITE_IDENTITY as site } from "@/lib/routes";
 import { articles } from "./insights/articles";
 
-const LAST_UPDATED = new Date("2026-12-12");
+const LAST_UPDATED = new Date("2026-12-13");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const highPriority = ["/", "/services", "/pricing", "/work", "/free", "/start"];

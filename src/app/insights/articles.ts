@@ -1,4 +1,20 @@
-export const articles = [
+export interface ArticleItem {
+  slug: string;
+  topic: string;
+  published: string;
+  updated: string;
+  title: string;
+  intro: string;
+  takeaway: string;
+  sections: string[][];
+  bullets?: string[];
+  table?: { headers: string[]; rows: string[][] };
+  faqs?: { q: string; a: string }[];
+  tool: string;
+  action: string;
+}
+
+export const articles: ArticleItem[] = [
   {
     slug: "whatsapp-booking",
     topic: "WhatsApp",
@@ -93,5 +109,224 @@ export const articles = [
     ],
     tool: "enquiry-calculator",
     action: "Calculate your booking cost",
+  },
+  {
+    slug: "website-cost-india",
+    topic: "Pricing",
+    published: "2026-12-13",
+    updated: "2026-12-13",
+    title: "How much does a service business website cost in India?",
+    intro:
+      "Quotes for a business website in India range from ₹3,000 templates to ₹2,00,000 retainers. Here is what actually drives the price and what each tier buys you.",
+    takeaway:
+      "In India, a custom single-offer landing page typically costs ₹7,500 to ₹12,000, a five-page mobile-first service business website costs ₹15,000 to ₹28,000, and adding an automated WhatsApp booking flow adds ₹12,000 one-time. Domain registration and hosting are billed separately.",
+    table: {
+      headers: ["Website option", "Typical INR range", "Best suited for", "Included scope"],
+      rows: [
+        ["Single landing page", "₹7,500 – ₹12,000", "One treatment, offer, or ad campaign", "Up to 6 sections, mobile layout, WhatsApp link, enquiry form"],
+        ["Business website (up to 5 pages)", "₹15,000 – ₹28,000", "Clinics, agencies, and local services", "Separate service pages, copy editing, map pin, SEO metadata"],
+        ["Website + WhatsApp booking", "₹27,000 – ₹40,000", "Teams missing after-hours enquiries", "Full website plus automated WhatsApp slot collection and handoff"],
+      ],
+    },
+    sections: [
+      [
+        "Why cheap templates often cost more in lost enquiries",
+        "A ₹4,000 template usually leaves you writing your own copy, guessing mobile spacing, and linking an empty WhatsApp chat. If a patient or client cannot see your starting fee and opening hours within ten seconds on a phone, ad clicks bounce before starting a conversation.",
+      ],
+      [
+        "What should be a one-time fee vs a separate bill",
+        "Keep ownership clean. Design, development, copy editing, and launch support belong in a one-time build fee. Domain registration (roughly ₹900–₹1,200/year), cloud hosting, and WhatsApp Business API conversation charges should stay in accounts registered in your business name.",
+      ],
+      [
+        "How to pick the smallest build that works",
+        "If you sell one primary service in one locality, start with a focused landing page from ₹7,500 and pair it with local Google Ads. Move to a five-page business website from ₹15,000 once buyers need to compare multiple services, locations, or specialist profiles.",
+      ],
+    ],
+    faqs: [
+      {
+        q: "How long does it take to launch a business website?",
+        a: "A focused landing page or five-page service website typically launches in 7 to 14 days once your service details, photos, and starting fees are ready.",
+      },
+      {
+        q: "Are GST or domain fees included in starting prices?",
+        a: "Published starting prices cover the design and engineering build. Domain registration, hosting, third-party messaging fees, and applicable taxes are confirmed upfront in writing before work begins.",
+      },
+      {
+        q: "Can I add WhatsApp booking to an existing site later?",
+        a: "Yes. Automated WhatsApp booking (from ₹12,000) can be added either during the initial build or wired into your existing site without rebuilding every page.",
+      },
+    ],
+    tool: "website-cost-calculator",
+    action: "Estimate your website cost",
+  },
+  {
+    slug: "whatsapp-vs-contact-forms",
+    topic: "Conversion",
+    published: "2026-12-13",
+    updated: "2026-12-13",
+    title: "WhatsApp booking vs contact forms: which converts better in India?",
+    intro:
+      "Most Indian service websites lose mobile visitors at a seven-field contact form. Yet sending everyone to a blank WhatsApp chat creates a messy inbox. Here is how to combine both.",
+    takeaway:
+      "On mobile traffic in India, prefilled WhatsApp booking buttons earn faster initial replies than long email forms, because buyers already live inside WhatsApp. The highest-converting setup uses a two-step brief or prefilled service message so your team receives structured details without forcing visitors to type from scratch.",
+    table: {
+      headers: ["Flow", "Mobile speed", "After-hours capture", "Data quality for your team"],
+      rows: [
+        ["Long email form (6+ fields)", "Slow; high mobile drop-off", "Saves to inbox with no instant reply", "High, when completed"],
+        ["Blank WhatsApp link", "Instant tap", "No context on service or preferred slot", "Low; team asks 4 follow-up questions"],
+        ["Prefilled WhatsApp + auto-reply", "1 tap with draft filled", "Confirms hours and collects slot overnight", "High; service and day captured upfront"],
+      ],
+    },
+    sections: [
+      [
+        "Why long contact forms stall on Indian mobile traffic",
+        "Over 80% of local service clicks arrive on a phone. Typing a name, email, phone number, subject, and message box on a small screen feels slow, and buyers rarely check email for a quick clinic or salon appointment reply.",
+      ],
+      [
+        "The hidden trap of plain wa.me links",
+        "Dropping a bare WhatsApp number everywhere leads to dozens of messages that just say 'Hi' or 'Price?'. Without knowing which page or treatment the visitor came from, staff waste hours repeating fees and asking for preferred timings.",
+      ],
+      [
+        "The hybrid flow that wins both speed and structure",
+        "Put service-specific prefilled text inside every WhatsApp button (for example, 'Hi, I want to check evening slots for skin consultation'). For larger projects, collect 3 quick choices first and preview the finished draft before opening WhatsApp or email.",
+      ],
+    ],
+    faqs: [
+      {
+        q: "Do I still need a contact form if I have WhatsApp?",
+        a: "Yes, keep a lightweight brief or fallback email option for corporate buyers or people browsing from a work laptop who prefer not to open personal WhatsApp.",
+      },
+      {
+        q: "How do I prefill a WhatsApp booking message on my site?",
+        a: "Append '?text=' with URL-encoded copy to your wa.me link—or generate a tested click-to-chat link directly in our free WhatsApp link maker.",
+      },
+    ],
+    tool: "whatsapp-link",
+    action: "Create a prefilled WhatsApp link",
+  },
+  {
+    slug: "clinic-website-checklist",
+    topic: "Web design",
+    published: "2026-12-13",
+    updated: "2026-12-13",
+    title: "What every clinic and dental website in India needs on mobile",
+    intro:
+      "Patients searching for a dentist, skin clinic, or physiotherapist usually decide between two nearby options in under thirty seconds on a phone.",
+    takeaway:
+      "A high-converting clinic website in India displays five facts immediately on mobile: exact neighbourhood and clinic hours, starting consultation fee, doctor credentials, a Google Maps pin, and a one-tap prefilled WhatsApp appointment button.",
+    bullets: [
+      "Above-the-fold clarity: State your specialty (e.g., dental, dermatology) and neighbourhood in the main headline.",
+      "Transparent first-visit fee: Label whether ₹500 covers consultation only or diagnostics too, so patients do not hesitate to message.",
+      "Evening & Sunday hours: Many working patients search specifically for clinics open after 6 pm.",
+      "Doctor profile & real photos: Show qualifications, years in practice, and clinic hygiene photos instead of stock imagery.",
+      "Prefilled WhatsApp slot request: Carry the treatment name straight into the chat message and explain when reception confirms.",
+    ],
+    sections: [
+      [
+        "Fix the first screen before spending more on Google Ads",
+        "If a patient clicks your search ad for 'dentist near me open at 7 pm' and sees a generic welcome banner with no hours, they hit the back button. Putting opening hours, locality, and consultation fee right under the headline lifts booked slots without raising ad spend.",
+      ],
+      [
+        "Give each core treatment its own clear section or page",
+        "Patients searching for root canals, aligners, or laser skin treatments want to know how long the visit takes and what happens first. Separate sections also help Google and AI search engines match your clinic to specific treatment queries.",
+      ],
+      [
+        "Add LocalBusiness and MedicalClinic schema markup",
+        "Structured JSON-LD data listing your clinic address, opening hours, phone number, and services helps Google Search and AI Overviews verify your clinic facts reliably.",
+      ],
+    ],
+    faqs: [
+      {
+        q: "Should a clinic show exact prices or just starting fees?",
+        a: "Publish your exact consultation fee and clear 'starting from' ranges for standard procedures, while noting that final treatment plans are confirmed after examination.",
+      },
+      {
+        q: "How can I test my clinic site right now?",
+        a: "Run your URL through our Website Grader to check mobile viewport, page speed, schema markup, and WhatsApp booking links in under 10 seconds.",
+      },
+    ],
+    tool: "website-grader",
+    action: "Grade your clinic website",
+  },
+  {
+    slug: "website-ai-search-geo",
+    topic: "AI & SEO",
+    published: "2026-12-13",
+    updated: "2026-12-13",
+    title: "How to get your service business recommended by ChatGPT and Google AI Overviews",
+    intro:
+      "Buyers increasingly ask ChatGPT, Perplexity, and Google AI Overviews who to hire and what services cost before ever clicking a blue link. Here is how to make your site citable.",
+    takeaway:
+      "AI search engines cite pages they can crawl without running heavy client JavaScript and extract cleanly into direct answers. To get recommended, publish server-rendered HTML, lead sections with 40–60 word factual answers, state exact INR pricing and locations visibly, add Schema.org JSON-LD, keep llms.txt current, and allow search crawlers like OAI-SearchBot and PerplexityBot in robots.txt.",
+    bullets: [
+      "Allow AI search crawlers: Ensure robots.txt permits Googlebot, Bingbot, OAI-SearchBot, ChatGPT-User, PerplexityBot, and Google-Extended.",
+      "Server-render key content: Many AI fetchers do not execute client-side JavaScript; keep pricing, FAQs, and copy in initial HTML.",
+      "Front-load direct answers: Put a self-contained 40–60 word answer immediately under question-style H2 headings.",
+      "Publish real numbers & scope: AI tools skip vague marketing claims and cite pages that give concrete fees, timelines, and inclusions.",
+      "Maintain matching Schema.org JSON-LD & llms.txt: Align Organization, Service, Article, and SoftwareApplication markup with visible text.",
+    ],
+    sections: [
+      [
+        "Good AI SEO (AEO and GEO) starts with solid technical SEO",
+        "ChatGPT Search relies heavily on Bing's index, Google AI Overviews relies on Google's index, and Perplexity combines web indexes with live retrieval. If your sitemap, canonical tags, or page titles are broken, AI visibility suffers too.",
+      ],
+      [
+        "Write for extractability, not keyword stuffing",
+        "When someone asks 'how much does WhatsApp booking automation cost in India?', AI models look for a single paragraph that answers the question directly with a number, currency, and caveat. Burying pricing behind 'Book a call to find out' removes your brand from the answer.",
+      ],
+      [
+        "Build verifiable off-site mentions alongside on-site structure",
+        "AI systems cross-check claims across LinkedIn, GitHub, YouTube, and local profiles. Linking your founder profile, book or product work, and verified client stories via Schema sameAs connects those entities cleanly.",
+      ],
+    ],
+    faqs: [
+      {
+        q: "Does adding llms.txt guarantee rankings in ChatGPT?",
+        a: "No single file guarantees rankings. llms.txt helps user-triggered AI fetchers read an accurate summary of your pages and pricing, while rankings still depend on clean HTML, helpful content, and real brand authority.",
+      },
+      {
+        q: "Do I need separate AI-only pages for GEO?",
+        a: "No. Google states that optimizing for AI Overviews follows the same helpful-content and structured-data fundamentals as regular Search—just written clearly enough to quote.",
+      },
+    ],
+    tool: "website-blueprint-generator",
+    action: "Generate an SEO-ready blueprint",
+  },
+  {
+    slug: "audit-competitor-website",
+    topic: "Growth",
+    published: "2026-12-13",
+    updated: "2026-12-13",
+    title: "How to audit a competitor website before redesigning yours",
+    intro:
+      "Before spending money on a website redesign, look at the two competitors currently winning the search clicks and WhatsApp enquiries in your city.",
+    takeaway:
+      "Audit a competitor website across five concrete signals: server response speed on mobile, clarity of title and H1 service/city keywords, visible starting fees, number of taps required to reach WhatsApp or booking, and structured Schema.org markup.",
+    sections: [
+      [
+        "Test speed and first impression on a 4G phone",
+        "Open your competitor's site on mobile data and check how fast the headline and booking button appear. A slow site with full-screen autoplay video often loses impatient local buyers even if it looks impressive on a large monitor.",
+      ],
+      [
+        "Check how they state price and handle hesitation",
+        "Read their pricing or service page. Do they give a starting consultation fee or package range? Do they explain what happens after someone submits a form? Wherever they leave buyers guessing, your redesign has an immediate advantage.",
+      ],
+      [
+        "Inspect technical SEO signals you can beat in one afternoon",
+        "Many established local businesses run old sites missing meta descriptions, canonical tags, image alt attributes, or JSON-LD Schema markup. Fixing those fundamentals alongside a faster booking flow lets a newer site overtake older domains faster.",
+      ],
+    ],
+    faqs: [
+      {
+        q: "How many competitors should I compare?",
+        a: "Compare two to three competitors who rank on page one for your primary service + city query, rather than copying large national brands with completely different budgets.",
+      },
+      {
+        q: "Can I compare my site against a competitor automatically?",
+        a: "Yes. Paste both URLs into our free Competitor Website Analyser to see side-by-side TTFB speed, metadata lengths, schema types, and WhatsApp CTA checks.",
+      },
+    ],
+    tool: "competitor-analyser",
+    action: "Compare against a competitor",
   },
 ];
