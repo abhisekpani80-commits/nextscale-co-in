@@ -1,0 +1,13 @@
+.git
+.vercel
+.trae
+.agents
+.env
+.env.*
+.gitignore
+.vercelignore
+node_modules
+.next
+scratch
+*.log
+*.tsbuildinfo
